@@ -505,7 +505,7 @@ function render() {
       (list.length ? "" : '<p class="empty">No records match this view.</p>') +
       '<div class="pages"><small>' +
       list.length +
-      " records</small>" +
+      (list.length === 1 ? " record" : " records") + "</small>" +
       (page
         ? button(
             "Previous",

@@ -138,7 +138,7 @@ function build(l) {
       items[0].Loan +
         "  ·  " +
         items.filter((r) => r.Substitute).length +
-        " substitutions",
+        (items.filter((r) => r.Substitute).length === 1 ? " substitution" : " substitutions"),
       items.length - missing.length + " / " + items.length + " in",
       state,
       tone,

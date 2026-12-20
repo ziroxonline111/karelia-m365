@@ -282,7 +282,7 @@ function build(a, b) {
       k,
       r["Employee Name"],
       r.Date + "  ·  " + (r["Employee ID"] || "Name only"),
-      single ? changed.length + " edits" : "Check rows",
+      single ? changed.length + (changed.length === 1 ? " edit" : " edits") : "Check rows",
       state,
       tone,
       view,

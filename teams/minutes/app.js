@@ -89,7 +89,7 @@ function build(roster, slots, l) {
     return row(
       id,
       p?.Name || "Unmatched connection",
-      id + "  ·  " + records.length + " connections",
+      id + "  ·  " + records.length + (records.length === 1 ? " connection" : " connections"),
       valid ? mins + " / " + limit + " min" : "Unverified",
       state,
       tone,
