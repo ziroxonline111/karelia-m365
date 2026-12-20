@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Container Pickup Priority: cut port storage fees in Power BI</title>
+<meta name="description" content="Power BI visual for import logistics. Rank released containers by the daily fees avoided and choose which to collect when truck slots are scarce.">
+<link rel="canonical" href="https://apps.karelialabs.com/power-bi/container-pickup-priority/">
+<meta name="theme-color" content="#0b6b4f">
+<meta property="og:site_name" content="Karelia Labs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Container Pickup Priority: cut port storage fees in Power BI">
+<meta property="og:description" content="Power BI visual for import logistics. Rank released containers by the daily fees avoided and choose which to collect when truck slots are scarce.">
+<meta property="og:url" content="https://apps.karelialabs.com/power-bi/container-pickup-priority/">
+<meta property="og:image" content="https://apps.karelialabs.com/img/container-pickup-priority/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/img/container-pickup-priority/icon-64.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{color-scheme:light;--fg:#14201b;--muted:#4b5a54;--bg:#fbfcfb;--soft:#eef4f1;--line:#d7e0dc;--accent:#0b6b4f;--accent2:#08553f;--ink:#0d1f18}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:var(--accent)}a:hover{color:var(--accent2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.top{border-bottom:1px solid var(--line);background:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.brand img{border-radius:7px}
+.top nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem}
+.top nav a{color:var(--muted);text-decoration:none}.top nav a:hover{color:var(--accent)}
+.crumbs{font-size:.88rem;color:var(--muted);margin:18px 0 0}.crumbs a{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:26px 0 34px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0}
+.kicker img{border-radius:8px}
+h1{font-size:clamp(2rem,4.2vw,2.9rem);line-height:1.1;margin:.35em 0 .25em;color:var(--ink);letter-spacing:-.01em}
+.headline{font-size:1.35rem;line-height:1.35;font-weight:600;margin:0 0 .5em;color:var(--ink)}
+.lead{color:var(--muted);margin:0 0 1.2em;max-width:60ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.btn{display:inline-block;padding:12px 20px;border-radius:9px;font-weight:600;text-decoration:none;border:1px solid var(--accent);color:var(--accent);background:#fff}
+.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent2);color:#fff}
+.note{font-size:.9rem;color:var(--muted);margin:0}
+.shot{margin:0}.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(10,40,30,.45);background:#fff}
+.shot figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
+section{padding:30px 0;border-top:1px solid var(--line)}
+h2{font-size:1.55rem;line-height:1.25;margin:0 0 .6em;color:var(--ink)}
+h3{font-size:1.08rem;margin:1.2em 0 .3em}
+p,li{max-width:72ch}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+ol.steps{padding-left:1.2em}ol.steps li{margin:.35em 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px;align-items:start}.gallery .shot:first-child:not(:last-child){grid-column:1/-1}
+.gallery .mobile img{max-width:260px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chips li{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--line)}
+th{background:var(--soft)}
+.tablewrap{overflow-x:auto}
+dl.faq dt{font-weight:700;margin-top:1em}dl.faq dd{margin:.25em 0 0;max-width:72ch}
+.band{background:var(--ink);color:#e9f3ee;border-radius:18px;padding:30px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+.band h2{color:#fff;margin:0 0 .2em}.band p{margin:0;color:#bcd2c8}
+.band .btn{border-color:#fff}.band .btn.primary{background:#5fd3a6;border-color:#5fd3a6;color:#08251b}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding:0;list-style:none}
+.card{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent);box-shadow:0 10px 24px -18px rgba(10,60,40,.6)}
+.card .row{display:flex;align-items:center;gap:10px}.card img{border-radius:9px}
+.card strong{color:var(--ink);font-size:1.05rem}.card small{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.card span{color:var(--muted);font-size:.95rem}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0;list-style:none}
+.pillars li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.pillars strong{display:block;color:var(--ink);margin-bottom:4px}
+.foot{margin-top:40px;padding:26px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;background:#fff}
+.foot .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:860px){.hero,.cols{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.hero{gap:24px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://apps.karelialabs.com/power-bi/container-pickup-priority/#app","name":"Container Pickup Priority","description":"Power BI visual for import logistics. Rank released containers by the daily fees avoided and choose which to collect when truck slots are scarce.","url":"https://apps.karelialabs.com/power-bi/container-pickup-priority/","image":"https://apps.karelialabs.com/img/container-pickup-priority/og.jpg","screenshot":["https://apps.karelialabs.com/img/container-pickup-priority/report.webp"],"applicationCategory":"BusinessApplication","applicationSubCategory":"Power BI visual","operatingSystem":"Power BI","isAccessibleForFree":false,"keywords":"container pickup, demurrage, port storage","dateModified":"2026-12-20","publisher":{"@type":"Organization","@id":"https://karelialabs.com/#organization","name":"Karelia Labs","url":"https://karelialabs.com/","email":"hello@karelialabs.com","logo":"https://apps.karelialabs.com/icon-192.png"},"author":{"@id":"https://karelialabs.com/#organization"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apps","item":"https://apps.karelialabs.com/"},{"@type":"ListItem","position":2,"name":"Container Pickup Priority","item":"https://apps.karelialabs.com/power-bi/container-pickup-priority/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/icon-192.png" width="30" height="30" alt="">Karelia Labs apps</a><nav aria-label="Site"><a href="/#copilot">Copilot</a><a href="/#office">Office</a><a href="/#powerbi">Power BI</a><a href="/#teams">Teams</a><a href="/support.html">Support</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Apps</a> › <a href="/#powerbi">Power BI visuals</a> › Container Pickup Priority</nav>
+<div class="hero"><div>
+<p class="kicker"><img src="/img/container-pickup-priority/icon-64.png" width="32" height="32" alt="">Power BI visual</p>
+<h1>Container Pickup Priority</h1>
+<p class="headline">Choose which released containers to collect today when truck slots are scarce.</p>
+<p class="lead">Power BI visual for import logistics. Rank released containers by the daily fees avoided and choose which to collect when truck slots are scarce.</p>
+<div class="cta"><a class="btn primary" href="mailto:hello@karelialabs.com?subject=Early%20access%3A%20Container%20Pickup%20Priority">Get early access</a></div>
+<p class="note">Coming to Microsoft Marketplace as a paid subscription. Email us and we reply within 5 business days.</p>
+</div><figure class="shot"><img src="/img/container-pickup-priority/hero.webp" width="1600" height="900" alt="Container Pickup Priority, Power BI visual: Choose which released containers to collect today when truck slots are scarce." srcset="/img/container-pickup-priority/hero-800.webp 800w, /img/container-pickup-priority/hero.webp 1600w" sizes="(max-width:860px) 100vw, 600px" fetchpriority="high"></figure></div>
+<section><div class="cols"><div>
+<h2>What Container Pickup Priority does</h2><p>Compare a pickup on the first schedule date with the planned date. Rank the extra daily fees avoided, then see the savings for the available truck slots. Blocked containers stay separate.</p>
+<p>Supply one terminal, one currency and contiguous daily charges for every date from today through the day before planned pickup. Use zero for free days. YES or NO indicates release for pickup today. Confirm holidays, tariff rules and actual slots independently.</p>
+<p>All calculations use the rows in the current report selection. Select a row to inspect the underlying calculation. This visual requests no external service permissions.</p>
+</div><div>
+<h2>How it works</h2><ol class="steps"><li>Import the visual into your Power BI report.</li><li>Bind the fields listed below, without summarization.</li><li>Read the ranked result and select a row to inspect the calculation behind it.</li></ol>
+<h3>Use it for</h3><ul class="chips"><li>container pickup</li><li>demurrage</li><li>port storage</li></ul>
+</div></div></section>
+<section><h2>See Container Pickup Priority in action</h2><div class="gallery">
+<figure class="shot"><img src="/img/container-pickup-priority/report.webp" width="1366" height="768" alt="Container Pickup Priority with container and last free day, avoidable and an expanded record using synthetic example data." srcset="/img/container-pickup-priority/report-800.webp 800w, /img/container-pickup-priority/report.webp 1366w" sizes="(max-width:700px) 100vw, 1080px" loading="lazy" decoding="async"><figcaption>The visual in a Power BI Desktop report with synthetic example data.</figcaption></figure>
+</div></section>
+<section><h2>Fields it needs</h2>
+<p>One row per record. Bind each query column to the matching field well.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Query column</th><th scope="col">Visual well</th><th scope="col">Power Query type</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>Container</td><td>Container</td><td>text</td><td>Container identifier</td></tr>
+<tr><td>Ready</td><td>Ready</td><td>text</td><td>YES or NO</td></tr>
+<tr><td>LastFree</td><td>LastFree</td><td>date</td><td>Last day without a fee</td></tr>
+<tr><td>PickupDate</td><td>PickupDate</td><td>date</td><td>Original pickup day</td></tr>
+<tr><td>FeeDate</td><td>FeeDate</td><td>date</td><td>Charge date before pickup</td></tr>
+<tr><td>DailyFee</td><td>DailyFee</td><td>number</td><td>Daily charge on this date, including zeros</td></tr>
+</tbody></table></div></section>
+<section><div class="cols"><div><h2>What you need</h2><ul><li>Power BI Desktop or the Power BI service, with custom visuals allowed by your organization.</li><li>Your own data model with the fields listed below. The visual requests no web access.</li></ul></div>
+<div><h2>Your data stays yours</h2><p>The visual runs inside Power BI&#x27;s sandbox and sees only the fields you bind to it. Results stay in your report. Read the <a href="/privacy.html">privacy policy</a>.</p></div></div></section>
+<section><h2>Questions</h2><dl class="faq"><dt>What data do I need?</dt><dd>One row per record with the fields in the table above. Bind each column without summarization and use the date field itself rather than a date hierarchy.</dd><dt>What if my report has more rows than the visual receives?</dt><dd>The visual refuses truncated data instead of showing a partial result, so a total is never based on half the rows.</dd><dt>How much does it cost?</dt><dd>Container Pickup Priority is a paid subscription sold through Microsoft Marketplace. Pricing is published with the Marketplace listing. Email us for early access.</dd><dt>Who makes it?</dt><dd>Karelia Labs, a small software studio in Sweden. Support is by email in English.</dd></dl>
+<p class="note">Page updated 20 December 2026.</p></section>
+<div class="band"><div><h2>Choose which released containers to collect today when truck slots are scarce.</h2><p>Container Pickup Priority · Power BI visual by Karelia Labs</p></div><div class="cta"><a class="btn primary" href="mailto:hello@karelialabs.com?subject=Early%20access%3A%20Container%20Pickup%20Priority">Get early access</a></div></div>
+<section><h2>More Power BI visuals</h2><ul class="cards">
+<li><a class="card" href="/power-bi/original-delivery-promise/"><span class="row"><img src="/img/original-delivery-promise/icon-64.png" width="40" height="40" alt="" loading="lazy"><span><strong>Original Delivery Promise</strong><br><small>Power BI visual</small></span></span><span>See which split deliveries became on time only after the promised date moved, measured against both promises.</span></a></li>
+<li><a class="card" href="/power-bi/break-coverage/"><span class="row"><img src="/img/break-coverage/icon-64.png" width="40" height="40" alt="" loading="lazy"><span><strong>Break Coverage</strong><br><small>Power BI visual</small></span></span><span>Find short staffing in each quarter hour, including overlapping breaks, and see which breaks contribute.</span></a></li>
+<li><a class="card" href="/power-bi/supplier-rebate-thresholds/"><span class="row"><img src="/img/supplier-rebate-thresholds/icon-64.png" width="40" height="40" alt="" loading="lazy"><span><strong>Supplier Rebate Thresholds</strong><br><small>Power BI visual</small></span></span><span>Compare the cash benefit of moving a planned order across a supplier rebate threshold, after the extra rebate.</span></a></li>
+</ul><p><a href="/#powerbi">See all Power BI visuals</a> · <a href="/">All 40 apps</a></p></section>
+</main>
+<footer class="foot"><div class="wrap"><span>Karelia Labs, Sweden · <a href="mailto:hello@karelialabs.com">hello@karelialabs.com</a></span><span><a href="/support.html">Support</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="https://karelialabs.com/">karelialabs.com</a></span></div></footer>
+</body>
+</html>

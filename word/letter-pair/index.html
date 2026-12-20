@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letter Pair: mail merge letter check for Word | Karelia Labs</title>
+<meta name="description" content="Word add-in for print runs. Check merged letters against an approved mailing list, postal codes and page counts, and catch duplex page-break errors.">
+<link rel="canonical" href="https://apps.karelialabs.com/word/letter-pair/">
+<meta name="theme-color" content="#0b6b4f">
+<meta property="og:site_name" content="Karelia Labs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Letter Pair: mail merge letter check for Word | Karelia Labs">
+<meta property="og:description" content="Word add-in for print runs. Check merged letters against an approved mailing list, postal codes and page counts, and catch duplex page-break errors.">
+<meta property="og:url" content="https://apps.karelialabs.com/word/letter-pair/">
+<meta property="og:image" content="https://apps.karelialabs.com/img/letter-pair/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/img/letter-pair/icon-64.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{color-scheme:light;--fg:#14201b;--muted:#4b5a54;--bg:#fbfcfb;--soft:#eef4f1;--line:#d7e0dc;--accent:#0b6b4f;--accent2:#08553f;--ink:#0d1f18}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:var(--accent)}a:hover{color:var(--accent2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.top{border-bottom:1px solid var(--line);background:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.brand img{border-radius:7px}
+.top nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem}
+.top nav a{color:var(--muted);text-decoration:none}.top nav a:hover{color:var(--accent)}
+.crumbs{font-size:.88rem;color:var(--muted);margin:18px 0 0}.crumbs a{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:26px 0 34px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0}
+.kicker img{border-radius:8px}
+h1{font-size:clamp(2rem,4.2vw,2.9rem);line-height:1.1;margin:.35em 0 .25em;color:var(--ink);letter-spacing:-.01em}
+.headline{font-size:1.35rem;line-height:1.35;font-weight:600;margin:0 0 .5em;color:var(--ink)}
+.lead{color:var(--muted);margin:0 0 1.2em;max-width:60ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.btn{display:inline-block;padding:12px 20px;border-radius:9px;font-weight:600;text-decoration:none;border:1px solid var(--accent);color:var(--accent);background:#fff}
+.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent2);color:#fff}
+.note{font-size:.9rem;color:var(--muted);margin:0}
+.shot{margin:0}.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(10,40,30,.45);background:#fff}
+.shot figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
+section{padding:30px 0;border-top:1px solid var(--line)}
+h2{font-size:1.55rem;line-height:1.25;margin:0 0 .6em;color:var(--ink)}
+h3{font-size:1.08rem;margin:1.2em 0 .3em}
+p,li{max-width:72ch}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+ol.steps{padding-left:1.2em}ol.steps li{margin:.35em 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px;align-items:start}.gallery .shot:first-child:not(:last-child){grid-column:1/-1}
+.gallery .mobile img{max-width:260px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chips li{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--line)}
+th{background:var(--soft)}
+.tablewrap{overflow-x:auto}
+dl.faq dt{font-weight:700;margin-top:1em}dl.faq dd{margin:.25em 0 0;max-width:72ch}
+.band{background:var(--ink);color:#e9f3ee;border-radius:18px;padding:30px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+.band h2{color:#fff;margin:0 0 .2em}.band p{margin:0;color:#bcd2c8}
+.band .btn{border-color:#fff}.band .btn.primary{background:#5fd3a6;border-color:#5fd3a6;color:#08251b}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding:0;list-style:none}
+.card{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent);box-shadow:0 10px 24px -18px rgba(10,60,40,.6)}
+.card .row{display:flex;align-items:center;gap:10px}.card img{border-radius:9px}
+.card strong{color:var(--ink);font-size:1.05rem}.card small{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.card span{color:var(--muted);font-size:.95rem}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0;list-style:none}
+.pillars li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.pillars strong{display:block;color:var(--ink);margin-bottom:4px}
+.foot{margin-top:40px;padding:26px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;background:#fff}
+.foot .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:860px){.hero,.cols{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.hero{gap:24px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://apps.karelialabs.com/word/letter-pair/#app","name":"Letter Pair","description":"Word add-in for print runs. Check merged letters against an approved mailing list, postal codes and page counts, and catch duplex page-break errors.","url":"https://apps.karelialabs.com/word/letter-pair/","image":"https://apps.karelialabs.com/img/letter-pair/og.jpg","screenshot":["https://apps.karelialabs.com/img/letter-pair/report.webp","https://apps.karelialabs.com/img/letter-pair/inputs.webp","https://apps.karelialabs.com/img/letter-pair/review.webp"],"applicationCategory":"BusinessApplication","applicationSubCategory":"Word add-in","operatingSystem":"Word","isAccessibleForFree":false,"keywords":"mail merge, duplex, postal codes","dateModified":"2026-12-20","publisher":{"@type":"Organization","@id":"https://karelialabs.com/#organization","name":"Karelia Labs","url":"https://karelialabs.com/","email":"hello@karelialabs.com","logo":"https://apps.karelialabs.com/icon-192.png"},"author":{"@id":"https://karelialabs.com/#organization"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Apps","item":"https://apps.karelialabs.com/"},{"@type":"ListItem","position":2,"name":"Letter Pair","item":"https://apps.karelialabs.com/word/letter-pair/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/icon-192.png" width="30" height="30" alt="">Karelia Labs apps</a><nav aria-label="Site"><a href="/#copilot">Copilot</a><a href="/#office">Office</a><a href="/#powerbi">Power BI</a><a href="/#teams">Teams</a><a href="/support.html">Support</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Apps</a> › <a href="/#office">Office add-ins</a> › Letter Pair</nav>
+<div class="hero"><div>
+<p class="kicker"><img src="/img/letter-pair/icon-64.png" width="32" height="32" alt="">Word add-in</p>
+<h1>Letter Pair</h1>
+<p class="headline">Catch the wrong address before printing.</p>
+<p class="lead">Word add-in for print runs. Check merged letters against an approved mailing list, postal codes and page counts, and catch duplex page-break errors.</p>
+<div class="cta"><a class="btn primary" href="mailto:hello@karelialabs.com?subject=Early%20access%3A%20Letter%20Pair">Get early access</a><a class="btn" href="/office/letter-pair/help.html">Read the guide</a></div>
+<p class="note">Coming to Microsoft Marketplace as a paid subscription. Email us and we reply within 5 business days.</p>
+</div><figure class="shot"><img src="/img/letter-pair/hero.webp" width="1600" height="900" alt="Letter Pair, Word add-in: Catch the wrong address before printing." srcset="/img/letter-pair/hero-800.webp 800w, /img/letter-pair/hero.webp 1600w" sizes="(max-width:860px) 100vw, 600px" fetchpriority="high"></figure></div>
+<section><div class="cols"><div>
+<h2>What Letter Pair does</h2><p>Review text-based letters before the print run. Compare letter IDs and postal codes against an approved register, check page counts and catch a letter starting on the reverse side of the previous one. Every finding points back to the relevant pages. Try the included sample before preparing your own template.</p>
+<p>Every nonblank page must carry Letter ID, Postal code and Page N of M as text. Use blank backs for duplex. Images, window position and the physical envelope are outside this check. Use an independently verified register.</p>
+<p>The supplied tool processes inputs on your device. An internet connection is required to load the hosted add-in. No separate product sign-in is required.</p>
+</div><div>
+<h2>How it works</h2><ol class="steps"><li>Open Letter Pair in Word and choose Try example.</li><li>Start fresh and import your own data.</li><li>Select Check mailing to review findings and export a CSV report.</li></ol>
+<h3>Use it for</h3><ul class="chips"><li>mail merge</li><li>duplex</li><li>postal codes</li></ul>
+</div></div></section>
+<section><h2>See Letter Pair in action</h2><div class="gallery">
+<figure class="shot"><img src="/img/letter-pair/report.webp" width="1366" height="768" alt="Letter Pair shows the example report with totals and row-level evidence." srcset="/img/letter-pair/report-800.webp 800w, /img/letter-pair/report.webp 1366w" sizes="(max-width:700px) 100vw, 1080px" loading="lazy" decoding="async"><figcaption>Inspect duplex mail merge review results with example data. Inside Word.</figcaption></figure>
+<figure class="shot"><img src="/img/letter-pair/inputs.webp" width="1366" height="768" alt="Input workspace for approved register, merged letters." srcset="/img/letter-pair/inputs-800.webp 800w, /img/letter-pair/inputs.webp 1366w" sizes="(max-width:700px) 100vw, 540px" loading="lazy" decoding="async"><figcaption>Prepare inputs for Letter Pair before the next check.</figcaption></figure>
+<figure class="shot"><img src="/img/letter-pair/review.webp" width="1366" height="768" alt="Review filter in Letter Pair with flagged rows and supporting details." srcset="/img/letter-pair/review-800.webp 800w, /img/letter-pair/review.webp 1366w" sizes="(max-width:700px) 100vw, 540px" loading="lazy" decoding="async"><figcaption>Focus on the items that need individual review.</figcaption></figure>
+</div></section>
+<section><div class="cols"><div><h2>What you need</h2><ul><li>Microsoft Word with Office add-ins allowed by your organization.</li><li>An internet connection to load the add-in. No separate sign-in.</li></ul></div>
+<div><h2>Your data stays yours</h2><p>The add-in reads only the data you select or the item you open, processes it in the task pane and shows the result. It does not upload your records, and it changes your document or message only when you ask it to. Read the <a href="/privacy.html">privacy policy</a>.</p></div></div></section>
+<section><h2>Questions</h2><dl class="faq"><dt>Can I see it work before using my own data?</dt><dd>Yes. Open Letter Pair in Word and choose Try example. The guide lists every column and format it reads.</dd><dt>Does it change my original data?</dt><dd>No. It shows findings and lets you copy or export a review file. It only writes to your document when you choose an action such as creating a new worksheet.</dd><dt>How much does it cost?</dt><dd>Letter Pair is a paid subscription sold through Microsoft Marketplace. Pricing is published with the Marketplace listing. Email us for early access.</dd><dt>Who makes it?</dt><dd>Karelia Labs, a small software studio in Sweden. Support is by email in English.</dd></dl>
+<p class="note">Page updated 20 December 2026.</p></section>
+<div class="band"><div><h2>Catch the wrong address before printing.</h2><p>Letter Pair · Word add-in by Karelia Labs</p></div><div class="cta"><a class="btn primary" href="mailto:hello@karelialabs.com?subject=Early%20access%3A%20Letter%20Pair">Get early access</a></div></div>
+<section><h2>More Office add-ins</h2><ul class="cards">
+<li><a class="card" href="/word/number-twin/"><span class="row"><img src="/img/number-twin/icon-64.png" width="40" height="40" alt="" loading="lazy"><span><strong>Number Twin</strong><br><small>Word add-in</small></span></span><span>Find changed amounts, quantities, units and percentages between source and translation in paired table cells.</span></a></li>
+<li><a class="card" href="/excel/pack-ratio/"><span class="row"><img src="/img/pack-ratio/icon-64.png" width="40" height="40" alt="" loading="lazy"><span><strong>Pack Ratio</strong><br><small>Excel add-in</small></span></span><span>Find the best whole-pack order for a size curve and see where surplus or shortages remain for each size.</span></a></li>
+<li><a class="card" href="/excel/parcel-ledger/"><span class="row"><img src="/img/parcel-ledger/icon-64.png" width="40" height="40" alt="" loading="lazy"><span><strong>Parcel Ledger</strong><br><small>Excel add-in</small></span></span><span>Trace carrier surcharges and partial credits back to the carton used for each parcel and see which boxes cost more to ship.</span></a></li>
+</ul><p><a href="/#office">See all Office add-ins</a> · <a href="/">All 40 apps</a></p></section>
+</main>
+<footer class="foot"><div class="wrap"><span>Karelia Labs, Sweden · <a href="mailto:hello@karelialabs.com">hello@karelialabs.com</a></span><span><a href="/support.html">Support</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="https://karelialabs.com/">karelialabs.com</a></span></div></footer>
+</body>
+</html>

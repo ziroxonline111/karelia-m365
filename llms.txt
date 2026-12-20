@@ -1,0 +1,61 @@
+# Karelia Labs apps for Microsoft 365
+
+> Forty focused Copilot agents, Office add-ins, Power BI visuals and Microsoft Teams apps by Karelia Labs (Sweden). Each checks one kind of business paperwork or data and shows which rows need a person. Paid subscriptions through Microsoft Marketplace. No Karelia Labs server: data stays in the customer's Microsoft 365 or Power BI environment.
+
+## Agents for Microsoft 365 Copilot
+
+- [8D Reply Review](https://apps.karelialabs.com/copilot/8d-reply-review/): Copilot agent for supplier quality engineers. Follow each 8D question through the supplier's replies, see which still lack evidence and draft the follow-up.
+- [Booth Rate Review](https://apps.karelialabs.com/copilot/booth-rate-review/): Copilot agent for exhibit project managers. Find booth services not confirmed before advance rates expire, with the rate difference by booth and service.
+- [Figure Credit Check](https://apps.karelialabs.com/copilot/figure-credit-check/): Copilot agent for production editors and picture researchers. Trace missing and changed figure credits through renumbered proofs against your rights log.
+- [Fit Revision Check](https://apps.karelialabs.com/copilot/fit-revision-check/): Copilot agent for apparel technical designers. Check the factory's next size table against approved sample changes and catch skipped or unrequested edits.
+- [Carton Evidence Desk](https://apps.karelialabs.com/copilot/carton-evidence-desk/): Copilot agent for freight claims coordinators. Link damaged cartons to invoice lines and labeled photos, and list the evidence missing before a claim.
+- [Last Order Review](https://apps.karelialabs.com/copilot/last-order-review/): Copilot agent for electronics purchasing teams. Match component withdrawal notices to open orders without losing suffixes, with each cutoff kept apart.
+- [Mill Certificate Index](https://apps.karelialabs.com/copilot/mill-certificate-index/): Copilot agent for steel fabrication document controllers. Find dispatch lines missing a mill certificate reference and spot shared heat numbers.
+- [Code 22 Split Review](https://apps.karelialabs.com/copilot/code-22-split-review/): Copilot agent for accounts receivable teams supplying large retailers. Check code 22 shortages against split receipts by order and item before you dispute.
+- [Banquet Version Check](https://apps.karelialabs.com/copilot/banquet-version-check/): Copilot agent for hotel banquet coordinators. See which teams acknowledged the latest approved banquet event order and keep pending requests separate.
+- [Second Draft Review](https://apps.karelialabs.com/copilot/second-draft-review/): Copilot agent for ocean freight documentation teams. Check a second bill of lading draft field by field against the corrections you requested.
+
+## Add-ins for Excel, Word, Outlook and PowerPoint
+
+- [Bid Reply](https://apps.karelialabs.com/outlook/bid-reply/): Outlook add-in for bid teams. See which subcontractor quotes cover the latest tender addenda and prepare a focused follow-up for each supplier.
+- [Carton Match](https://apps.karelialabs.com/excel/carton-match/): Excel add-in for dispatch teams. Match scanned SSCCs against the advance ship notice and find missing or repeated cartons before the truck leaves.
+- [Cue Replay](https://apps.karelialabs.com/powerpoint/cue-replay/): PowerPoint add-in for show crews. Compare the rehearsed deck with the latest one and see moved slides, replaced video and changed embedded media.
+- [Drawing Gate](https://apps.karelialabs.com/outlook/drawing-gate/): Outlook add-in for project teams. Match drawing attachments in a draft against the approved revision register and catch superseded or missing sheets.
+- [Letter Pair](https://apps.karelialabs.com/word/letter-pair/): Word add-in for print runs. Check merged letters against an approved mailing list, postal codes and page counts, and catch duplex page-break errors.
+- [Number Twin](https://apps.karelialabs.com/word/number-twin/): Word add-in for translation QA. Find changed amounts, quantities, units and percentages between source and translation in paired table cells.
+- [Pack Ratio](https://apps.karelialabs.com/excel/pack-ratio/): Excel add-in for apparel buyers. Find the best whole-pack order for a size curve and see where surplus or shortages remain for each size.
+- [Parcel Ledger](https://apps.karelialabs.com/excel/parcel-ledger/): Excel add-in for freight audit. Trace carrier surcharges and partial credits back to the carton used for each parcel and see which boxes cost more to ship.
+- [Speaker Sweep](https://apps.karelialabs.com/powerpoint/speaker-sweep/): PowerPoint add-in for event teams. Check slides and presenter notes against the approved speaker list after a late change and export an edit list.
+- [Venue Queue](https://apps.karelialabs.com/outlook/venue-queue/): Outlook add-in for venue booking teams. Sort provisional date holds by room and date, spot conflicts and overdue replies, and prepare each response.
+
+## Custom visuals for Power BI
+
+- [Price and FX Offsets](https://apps.karelialabs.com/power-bi/price-and-fx-offsets/): Power BI visual for procurement finance. Split each invoice line into price and FX effects and find supplier price increases hidden by exchange rates.
+- [Expiry by Lot](https://apps.karelialabs.com/power-bi/expiry-by-lot/): Power BI visual for inventory planners. Allocate demand earliest-expiry-first and see which lots may outlast their last sale date and the value at risk.
+- [Forecast at Order Cutoff](https://apps.karelialabs.com/power-bi/forecast-at-order-cutoff/): Power BI visual for demand planners. Compare the forecast available at the order deadline with the latest one and measure error and bias per item.
+- [Container Pickup Priority](https://apps.karelialabs.com/power-bi/container-pickup-priority/): Power BI visual for import logistics. Rank released containers by the daily fees avoided and choose which to collect when truck slots are scarce.
+- [Original Delivery Promise](https://apps.karelialabs.com/power-bi/original-delivery-promise/): Power BI visual for supplier performance. See which split deliveries became on time only after the promised date moved, measured against both promises.
+- [Break Coverage](https://apps.karelialabs.com/power-bi/break-coverage/): Power BI visual for workforce planners. Find short staffing in each quarter hour, including overlapping breaks, and see which breaks contribute.
+- [Supplier Rebate Thresholds](https://apps.karelialabs.com/power-bi/supplier-rebate-thresholds/): Power BI visual for buyers. Compare the cash benefit of moving a planned order across a supplier rebate threshold, after the extra rebate.
+- [First Pass and Retest](https://apps.karelialabs.com/power-bi/first-pass-and-retest/): Power BI visual for test and quality teams. Separate first-pass yield from units that passed only after a retest, station by station.
+- [Repeat Calls by Queue](https://apps.karelialabs.com/power-bi/repeat-calls-by-queue/): Power BI visual for contact centers. Find repeat calls on the same issue that move from one support queue to another within a fixed window.
+- [Downtime Overlap](https://apps.karelialabs.com/power-bi/downtime-overlap/): Power BI visual for manufacturing. Merge overlapping alarms and measure real stopped time per machine, compared with the raw alarm total.
+
+## Apps for Microsoft Teams
+
+- [Proof Relay](https://apps.karelialabs.com/microsoft-teams/proof-relay/): Teams app for prepress and production teams. Record a file fingerprint with each version and decision, then check the exact file going to print.
+- [Question Quay](https://apps.karelialabs.com/microsoft-teams/question-quay/): Teams app for webinars and town halls. Find questions still waiting for an answer, assign an owner and review wording before exporting an FAQ draft.
+- [Room Round](https://apps.karelialabs.com/microsoft-teams/room-round/): Teams app for conference center AV teams. Plan room checks around upcoming bookings, prioritize reported faults and log a retest for every failed function.
+- [Minute Ledger](https://apps.karelialabs.com/microsoft-teams/minute-ledger/): Teams app for course administrators. Count connected minutes once across overlapping devices and reconcile attendance with the roster and teaching blocks.
+- [Call Window](https://apps.karelialabs.com/microsoft-teams/call-window/): Teams app for voice operations. Build a holiday test sheet with branch time zones, log what callers heard and export deviations for the customer.
+- [Kit Return](https://apps.karelialabs.com/microsoft-teams/kit-return/): Teams app for equipment loan desks. Check every part of a returned kit against its actual checkout contents, including substitutes, and export what is missing.
+- [Shift Contrast](https://apps.karelialabs.com/microsoft-teams/shift-contrast/): Teams app for time card review. Compare original and final time clock reports from Microsoft Shifts and see edits, missing entries and extra shifts.
+- [Room Rotation](https://apps.karelialabs.com/microsoft-teams/room-rotation/): Teams app for facilitators. Plan balanced breakout rooms from participant codes, employers and previous rounds, and recalculate after a no-show.
+- [Closing Log](https://apps.karelialabs.com/microsoft-teams/closing-log/): Teams app for rental operations. Audit each expected evening return check against recorded timestamps and tell missing records from late submissions.
+- [Partner Review](https://apps.karelialabs.com/microsoft-teams/partner-review/): Teams app for project offices. Compare channel membership snapshots with approved assignments and review expired stages and new external members.
+
+## Policies
+
+- [Support](https://apps.karelialabs.com/support.html)
+- [Privacy policy](https://apps.karelialabs.com/privacy.html)
+- [Terms of use](https://apps.karelialabs.com/terms.html)
