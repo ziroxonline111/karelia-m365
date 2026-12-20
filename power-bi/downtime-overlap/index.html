@@ -50,7 +50,7 @@ h3{font-size:1.08rem;margin:1.2em 0 .3em}
 p,li{max-width:72ch}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
 ol.steps{padding-left:1.2em}ol.steps li{margin:.35em 0}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px;align-items:start}.gallery .shot:first-child:not(:last-child){grid-column:1/-1}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px;align-items:start}.gallery .wide{grid-column:1/-1}
 .gallery .mobile img{max-width:260px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
 .chips li{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.92rem}
@@ -86,8 +86,8 @@ dl.faq dt{font-weight:700;margin-top:1em}dl.faq dd{margin:.25em 0 0;max-width:72
 <h1>Downtime Overlap</h1>
 <p class="headline">Measure real stopped time when multiple alarms overlap on one machine.</p>
 <p class="lead">Power BI visual for manufacturing. Merge overlapping alarms and measure real stopped time per machine, compared with the raw alarm total.</p>
-<div class="cta"><a class="btn primary" href="mailto:hello@karelialabs.com?subject=Early%20access%3A%20Downtime%20Overlap">Get early access</a></div>
-<p class="note">Coming to Microsoft Marketplace as a paid subscription. Email us and we reply within 5 business days.</p>
+<div class="cta"><a class="btn primary" href="mailto:hello@karelialabs.com?subject=Tell%20me%20when%20Downtime%20Overlap%20is%20listed">Notify me at launch</a></div>
+<p class="note">Coming to Microsoft Marketplace as a paid subscription. Send us an email and we will tell you when it is listed.</p>
 </div><figure class="shot"><img src="/img/downtime-overlap/hero.webp" width="1600" height="900" alt="Downtime Overlap, Power BI visual: Measure real stopped time when multiple alarms overlap on one machine." srcset="/img/downtime-overlap/hero-800.webp 800w, /img/downtime-overlap/hero.webp 1600w" sizes="(max-width:860px) 100vw, 600px" fetchpriority="high"></figure></div>
 <section><div class="cols"><div>
 <h2>What Downtime Overlap does</h2><p>Clip each alarm to the shift and merge overlapping intervals. Compare the raw sum with actual stopped minutes. Inspect each machine to trace the alarms behind the difference.</p>
@@ -98,7 +98,7 @@ dl.faq dt{font-weight:700;margin-top:1em}dl.faq dd{margin:.25em 0 0;max-width:72
 <h3>Use it for</h3><ul class="chips"><li>downtime</li><li>machine stops</li><li>overlapping alarms</li></ul>
 </div></div></section>
 <section><h2>See Downtime Overlap in action</h2><div class="gallery">
-<figure class="shot"><img src="/img/downtime-overlap/report.webp" width="1366" height="768" alt="Downtime Overlap with machine and alarms, overcount and an expanded record using synthetic example data." srcset="/img/downtime-overlap/report-800.webp 800w, /img/downtime-overlap/report.webp 1366w" sizes="(max-width:700px) 100vw, 1080px" loading="lazy" decoding="async"><figcaption>The visual in a Power BI Desktop report with synthetic example data.</figcaption></figure>
+<figure class="shot"><img src="/img/downtime-overlap/report.webp" width="1366" height="768" alt="Downtime Overlap with machine and alarms, overcount and an expanded record using synthetic example data." srcset="/img/downtime-overlap/report-800.webp 800w, /img/downtime-overlap/report.webp 1366w" sizes="(max-width:700px) 100vw, 540px" loading="lazy" decoding="async"><figcaption>The visual in a Power BI Desktop report with synthetic example data.</figcaption></figure>
 </div></section>
 <section><h2>Fields it needs</h2>
 <p>One row per record. Bind each query column to the matching field well.</p>
@@ -113,9 +113,9 @@ dl.faq dt{font-weight:700;margin-top:1em}dl.faq dd{margin:.25em 0 0;max-width:72
 </tbody></table></div></section>
 <section><div class="cols"><div><h2>What you need</h2><ul><li>Power BI Desktop or the Power BI service, with custom visuals allowed by your organization.</li><li>Your own data model with the fields listed below. The visual requests no web access.</li></ul></div>
 <div><h2>Your data stays yours</h2><p>The visual runs inside Power BI&#x27;s sandbox and sees only the fields you bind to it. Results stay in your report. Read the <a href="/privacy.html">privacy policy</a>.</p></div></div></section>
-<section><h2>Questions</h2><dl class="faq"><dt>What data do I need?</dt><dd>One row per record with the fields in the table above. Bind each column without summarization and use the date field itself rather than a date hierarchy.</dd><dt>What if my report has more rows than the visual receives?</dt><dd>The visual refuses truncated data instead of showing a partial result, so a total is never based on half the rows.</dd><dt>How much does it cost?</dt><dd>Downtime Overlap is a paid subscription sold through Microsoft Marketplace. Pricing is published with the Marketplace listing. Email us for early access.</dd><dt>Who makes it?</dt><dd>Karelia Labs, a small software studio in Sweden. Support is by email in English.</dd></dl>
+<section><h2>Questions</h2><dl class="faq"><dt>What data do I need?</dt><dd>One row per record with the fields in the table above. Bind each column without summarization and use the date field itself rather than a date hierarchy.</dd><dt>What if my report has more rows than the visual receives?</dt><dd>The visual refuses truncated data instead of showing a partial result, so a total is never based on half the rows.</dd><dt>How much does it cost?</dt><dd>Downtime Overlap is a paid subscription sold through Microsoft Marketplace. Pricing is published with the Marketplace listing. Email us and we will tell you when it is listed.</dd><dt>Who makes it?</dt><dd>Karelia Labs, a small software studio in Sweden. Support is by email in English.</dd></dl>
 <p class="note">Page updated 20 December 2026.</p></section>
-<div class="band"><div><h2>Measure real stopped time when multiple alarms overlap on one machine.</h2><p>Downtime Overlap · Power BI visual by Karelia Labs</p></div><div class="cta"><a class="btn primary" href="mailto:hello@karelialabs.com?subject=Early%20access%3A%20Downtime%20Overlap">Get early access</a></div></div>
+<div class="band"><div><h2>Measure real stopped time when multiple alarms overlap on one machine.</h2><p>Downtime Overlap · Power BI visual by Karelia Labs</p></div><div class="cta"><a class="btn primary" href="mailto:hello@karelialabs.com?subject=Tell%20me%20when%20Downtime%20Overlap%20is%20listed">Notify me at launch</a></div></div>
 <section><h2>More Power BI visuals</h2><ul class="cards">
 <li><a class="card" href="/power-bi/price-and-fx-offsets/"><span class="row"><img src="/img/price-and-fx-offsets/icon-64.png" width="40" height="40" alt="" loading="lazy"><span><strong>Price and FX Offsets</strong><br><small>Power BI visual</small></span></span><span>Split each invoice line into price and FX effects and find supplier price increases hidden by exchange rates.</span></a></li>
 <li><a class="card" href="/power-bi/expiry-by-lot/"><span class="row"><img src="/img/expiry-by-lot/icon-64.png" width="40" height="40" alt="" loading="lazy"><span><strong>Expiry by Lot</strong><br><small>Power BI visual</small></span></span><span>Allocate demand earliest-expiry-first and see which lots may outlast their last sale date and the value at risk.</span></a></li>
