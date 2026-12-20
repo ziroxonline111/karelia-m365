@@ -130,7 +130,7 @@ function build(l) {
         i,
         r.Content,
         (r.Owner || "Unassigned") + "  ·  Thread " + id(r),
-        num(r.Reactions || "0") + " reactions",
+        num(r.Reactions || "0") + (num(r.Reactions || "0") === 1 ? " reaction" : " reactions"),
         state,
         tone,
         view,
