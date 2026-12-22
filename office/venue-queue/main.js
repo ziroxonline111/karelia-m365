@@ -33,7 +33,7 @@ function parseTable(input,i){
  check(!parsed.errors.length,s.name+' has a CSV formatting error. Check quotes near row '+((parsed.errors[0]?.row||0)+1)+'.')
  let labels=parsed.data.shift().map(x=>x.trim().toLowerCase().replace(/ /g,'_'))
  check(labels.length===new Set(labels).size,s.name+' has duplicate column names.')
- for(const f of fields)check(labels.includes(f),s.name+' needs a '+f+' column. Use the template header.')
+ for(const f of fields)check(labels.includes(f),s.name+' needs a '+f+' column. Use the headings from Example CSV.')
  check(parsed.data.length||s.mode==='bid',s.name+' has no data rows.')
  check(parsed.data.length<=20000,s.name+' has more than 20,000 rows. Split the report first.')
  const optional={slides:['text','notes'],deck:['text','media'],base:['text','media'],pdf:fields.slice(1),holds:['reply_by']}
@@ -108,6 +108,8 @@ function remember(){
  }catch{try{sessionStorage.removeItem(memory)}catch{}}
 }
 const rememberSoon=()=>{clearTimeout(waiting);waiting=setTimeout(remember,350)}
+// What was typed just before the pane closes is kept too.
+addEventListener('pagehide',()=>{if(waiting)remember()})
 function recall(){
  let old=null
  try{old=JSON.parse(sessionStorage.getItem(memory))}catch{}
