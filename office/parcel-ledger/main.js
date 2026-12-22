@@ -140,6 +140,7 @@ function useSample(){
  preview=true;run()
 }
 function run(){
+ if(!preview&&licence.need())return
  const wasSample=preview
  invalidate()
  switchView('inputs')
@@ -215,7 +216,7 @@ function setSource(i,t){
  showMessage('Loaded '+SPEC.inputs[i].name+'. Check all inputs before running.');remember()
 }
 function bind(){
- createFields();clearAll()
+ createFields();clearAll();licence.start()
  $('form').addEventListener('input',e=>{if(e.target.type!=='file'){invalidate();switchView('inputs');rememberSoon()}})
  $('fields').onclick=e=>{
   const d=e.target.closest('button')?.dataset

@@ -2,6 +2,7 @@ const SPEC={
   "slug": "parcel-ledger",
   "name": "Parcel Ledger",
   "rate": "",
+  "licence": {"product": "_WRHWsDfaaOUzEjO0tlawQ==", "buy": "https://gumroad.com/l/parcel-ledger"},
   "host": "Excel",
   "tag": "Parcel invoice review",
   "title": "See which box costs more to ship.",

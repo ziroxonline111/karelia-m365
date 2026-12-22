@@ -196,9 +196,11 @@ let tables,
 // storage. It belongs to this session, never leaves the device and is emptied by Clear session or when it ends.
 const KEY = "karelia-" + config.slug;
 const inTeams = self !== top || location.search.includes("inTeams=1");
+// Nothing to keep while the untouched example is open and no text has been typed.
+const untouched = () => demo && !dirty && !Object.keys(drafts).length;
 function keep() {
   try {
-    if (demo && !dirty) {
+    if (untouched()) {
       sessionStorage.removeItem(KEY);
       sessionStorage.removeItem(KEY + "-view");
     } else {
@@ -593,7 +595,7 @@ function render() {
           ? "Your work stays here while you move around in Teams. Save a workspace to keep it longer."
           : "Your work stays here until you close this tab. Save a workspace to keep it longer.",
     ) +
-    (demo && !dirty ? "" : " " + button("Clear session", clearSession, "link")) +
+    (untouched() ? "" : " " + button("Clear session", clearSession, "link")) +
     "</span></footer>";
   let count = handlers.length;
   function refresh() {
@@ -690,7 +692,8 @@ function render() {
     (drafts[selected] ??= {})[el.id] =
       el.type === "checkbox" ? el.checked : el.value;
     get("pending").hidden = false;
-    keepView();
+    if (demo && !dirty) keep();
+    else keepView();
   };
   get("query").oninput = (e) => {
     query = e.target.value;
