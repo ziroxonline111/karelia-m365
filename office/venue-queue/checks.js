@@ -26,7 +26,7 @@ function analyze(holds){
   const conflict=locked.length>1||queue.length!==new Set(queue.map(h=>h.priority)).size
   if(conflict)conflicts++
   for(const h of [...locked,...queue,...block.filter(h=>h.status==='released')]){
-   let flag='note',title='',detail=h.room+' · '+h.date,draft=''
+   let flag='note',title='',detail=h.room+' · '+h.date,draft='',subject=''
    if(h.status==='released')title='Released'
    else if(conflict){flag='review';title='Resolve booking conflict';detail+=' · Duplicate priority or multiple confirmations.'}
    else if(h.status==='confirmed'){flag='ok';title='Confirmed'}
@@ -38,9 +38,10 @@ function analyze(holds){
     title=h.wait<=0?'Reply overdue':h.wait<=1440?'Due within 24 hours':'First in line'
     detail+=' · Reply due '+h.reply_by+'.'
     if(h.wait<=1440){flag='review';due++}
-    draft='Hello '+h.promoter+',\n\nAre you ready to confirm your hold for '+h.room+' on '+h.date+'? The current reply deadline is '+h.reply_by+' venue time. Please let us know if your plans have changed.'
+    draft='Hello '+h.promoter+',\n\nAre you ready to confirm your hold for '+h.room+' on '+h.date+'? The current reply deadline is '+h.reply_by+' venue time. Please let us know if your plans have changed.\n\nThank you.'
+    subject='Your hold for '+h.room+' on '+h.date
    }
-   rows.push([flag,h.promoter,title,detail,draft])
+   rows.push([flag,h.promoter,title,detail,draft,subject])
   }
  }
  return result(rows,[['Room dates',blocks.size],['Open holds',open],['Due first',due],['Conflicts',conflicts]],'Checked at '+asOf+' venue time · No hold has been released.')

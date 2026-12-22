@@ -638,3 +638,19 @@ progress {
   height: 18px;
   flex-shrink: 0;
 }
+
+button:disabled { opacity: 0.45; cursor: default; }
+button:disabled:hover { background: none; border-color: transparent; }
+/* Teams already shows the app icon and name above the tab. */
+:root[data-host="teams"] .brand { display: none; }
+:root[data-host="teams"] header { min-height: 0; padding: 16px 0; justify-content: flex-end; }
+/* Nothing is cut off in the list: long names wrap. */
+.entry strong, .entry small { white-space: normal; overflow-wrap: anywhere; }
+#pending { margin-left: auto; color: #905200; font-weight: 700; }
+:root[data-theme="dark"] #pending, :root[data-theme="contrast"] #pending { color: #ffd591; }
+footer .link { padding: 2px 4px; font-size: 12px; text-decoration: underline; }
+.rate {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+.nobr { white-space: nowrap; }

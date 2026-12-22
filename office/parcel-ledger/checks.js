@@ -17,7 +17,7 @@ function analyze(shipments,charges){
   b.lines.push(c.tracking+' / '+c.line+' · '+money(amount)+' · '+c.reason)
  }
  for(const b of [...boxes.values()].sort((a,b)=>b.net-a.net)){
-  rows.push([b.net>0?'review':'ok',b.carton+' · '+b.dimensions,money(b.net)+' net adjustment',b.ids.size+' affected parcels. '+b.lines.join(' | ')])
+  rows.push([b.net>0?'review':'ok',b.carton+' · '+b.dimensions,money(b.net)+' net adjustment',many(b.ids.size,'affected parcel')+'. '+b.lines.join(' | ')])
  }
- return result(rows,[['Matched net',money(net)],['Box types',boxes.size],['Unmatched',missing],['Open amount',money(unmatched)]],charges.length+' ledger lines · Positive fees are candidates for review, not proof of overbilling.')
+ return result(rows,[['Matched net',money(net)],['Box types',boxes.size],['Unmatched',missing],['Open amount',money(unmatched)]],many(charges.length,'ledger line')+' · Positive fees are candidates for review, not proof of overbilling.')
 }

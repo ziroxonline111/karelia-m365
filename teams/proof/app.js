@@ -1,6 +1,7 @@
 const config = {
   name: "Proof Relay",
   slug: "proof",
+  rate: "",
   symbol: "file-check-2",
   accent: "#3D50BB",
   category: "Prepress  /  File integrity",

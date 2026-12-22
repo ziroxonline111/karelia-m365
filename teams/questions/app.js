@@ -1,6 +1,7 @@
 const config = {
   name: "Question Quay",
   slug: "questions",
+  rate: "",
   symbol: "messages-square",
   accent: "#00746F",
   category: "Webinar follow-up  /  Q&A",

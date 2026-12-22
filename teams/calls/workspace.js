@@ -51,7 +51,12 @@ function when(s) {
 }
 const utc = (t) =>
   new Date(t).toISOString().replace("T", " ").slice(0, 16) + " UTC";
-const para = (t) => "<p>" + esc(t) + "</p>",
+// Codes such as C04-02 stay on one line.
+const codes = (t) =>
+    esc(t).replace(/[\w./]+(?:-[\w./]+)+/g, (m) =>
+      /\d/.test(m) && m.length < 25 ? '<span class="nobr">' + m + "</span>" : m,
+    ),
+  para = (t) => "<p>" + codes(t) + "</p>",
   head = (t) => "<h3>" + esc(t) + "</h3>",
   line = (k, v) =>
     '<div class="line"><span>' + esc(k) + "</span><b>" + esc(v) + "</b></div>";
@@ -183,7 +188,114 @@ let tables,
   query = "",
   page = 0,
   demo = true,
-  dirty = false;
+  dirty = false,
+  past = [],
+  drafts = {},
+  kept = false;
+// Teams unloads a tab when its user opens something else. The tables are therefore also kept in the browser's session
+// storage. It belongs to this session, never leaves the device and is emptied by Clear session or when it ends.
+const KEY = "karelia-" + config.slug;
+const inTeams = self !== top || location.search.includes("inTeams=1");
+function keep() {
+  try {
+    if (demo && !dirty) {
+      sessionStorage.removeItem(KEY);
+      sessionStorage.removeItem(KEY + "-view");
+    } else {
+      sessionStorage.setItem(
+        KEY,
+        JSON.stringify({ version: 1, demo, dirty, tables: serialize(tables) }),
+      );
+      keepView();
+    }
+    kept = true;
+  } catch {
+    kept = false;
+    try {
+      sessionStorage.removeItem(KEY);
+      sessionStorage.removeItem(KEY + "-view");
+    } catch {}
+  }
+}
+function keepView() {
+  try {
+    if (sessionStorage.getItem(KEY))
+      sessionStorage.setItem(
+        KEY + "-view",
+        JSON.stringify({ selected, filter, query, page, drafts }),
+      );
+  } catch {}
+}
+function resume() {
+  let was = null;
+  try {
+    was = JSON.parse(sessionStorage.getItem(KEY));
+    kept = true;
+  } catch {}
+  if (was?.version !== 1 || !Array.isArray(was.tables)) return false;
+  try {
+    const view = JSON.parse(sessionStorage.getItem(KEY + "-view")) || {};
+    loadTables(was.tables, !!was.demo, false);
+    dirty = !!was.dirty;
+    selected = view.selected;
+    filter = String(view.filter || "");
+    query = String(view.query || "");
+    page = Number(view.page) || 0;
+    drafts = view.drafts || {};
+    keep();
+    render();
+    tell("Welcome back. Your work is as you left it.");
+    return true;
+  } catch {
+    return false;
+  }
+}
+function remember() {
+  past.push({ tables, demo, dirty, selected, filter, query, page });
+  if (past.length > 30) past.shift();
+}
+function undo() {
+  const was = past.pop();
+  if (!was) return;
+  data = build(...was.tables);
+  ({ tables, demo, dirty, selected, filter, query, page } = was);
+  drafts = {};
+  window.__fileSaved = false;
+  keep();
+  render();
+  tell("The last change was undone.");
+}
+document.addEventListener("keydown", (e) => {
+  if (
+    (e.ctrlKey || e.metaKey) &&
+    !e.shiftKey &&
+    !e.altKey &&
+    e.key.toLowerCase() === "z" &&
+    past.length &&
+    !get("dialog").open &&
+    !e.target.closest?.("input,textarea,select")
+  ) {
+    e.preventDefault();
+    guard(undo);
+  }
+});
+function clearSession() {
+  popup(
+    "Clear this session",
+    para(
+      "This removes your tables, edits and undo steps from this tab and opens the example again. It cannot be undone. Save a workspace first if you need the data later.",
+    ) +
+      '<div class="actions">' +
+      button("Save workspace", workspace, "plain", "save") +
+      button("Clear session", () => {
+        loadTables(samples(), true, false);
+        past = [];
+        render();
+        tell("The session is cleared.");
+      }) +
+      "</div>",
+  );
+}
 function button(t, f, kind = "primary", sym = "") {
   let i = handlers.push(f) - 1;
   return (
@@ -233,19 +345,23 @@ document.addEventListener("click", (e) => {
 function row(id, title, detail, metric, state, tone, view, record) {
   return { id, title, detail, metric, state, tone, view, record };
 }
-function loadTables(raw, isDemo = false) {
+function loadTables(raw, isDemo = false, canUndo = true) {
   const next = raw.map(parse);
   ok(
     raw.length === Object.keys(config.inputs).length,
     "Wrong number of tables.",
   );
-  data = build(...next);
+  const result = build(...next);
+  if (canUndo && tables) remember();
+  data = result;
   tables = next;
+  drafts = {};
   selected = null;
   filter = query = "";
   page = 0;
   demo = isDemo;
   dirty = false;
+  keep();
   render();
 }
 function edit(fn, id = selected) {
@@ -256,13 +372,18 @@ function edit(fn, id = selected) {
     "A table cannot exceed 2,000 rows.",
   );
   serialize(next);
-  data = build(...next);
+  const result = build(...next);
+  remember();
+  if (next.some((l, i) => l.length < tables[i].length)) drafts = {};
+  else delete drafts[selected];
+  data = result;
   tables = next;
   dirty = true;
   window.__fileSaved = false;
   selected = id;
   filter = query = "";
   page = Math.max(0, Math.floor(data.rows.findIndex((r) => r.id === id) / 10));
+  keep();
   render();
 }
 function serialize(ts) {
@@ -301,7 +422,7 @@ function pasteWorkspace() {
   popup(
     "Paste workspace JSON",
     para(
-      "This replaces the entire open session. Use only a trusted workspace.",
+      "This replaces the open tables. Undo brings them back while the session is open. Use only a trusted workspace.",
     ) +
       '<textarea id="json" aria-label="Workspace JSON"></textarea>' +
       button("Load workspace", () => restoreData(val("json"))),
@@ -370,7 +491,7 @@ function importPanel() {
           "</textarea>",
       ) +
       para(
-        "Paste comma, tab or semicolon separated data. Check every table before replacing the current session. Save a workspace first if you need to return to it.",
+        "Paste comma, tab or semicolon separated data. Check every table before replacing the current session. Undo brings the previous tables back while the session is open.",
       ) +
       button(
         "Apply tables",
@@ -436,6 +557,11 @@ function render() {
     ) +
     '</div></section><div class="tools"><div>' +
     button("Save workspace", workspace, "link", "save") +
+    button("Undo", undo, "link", "undo").replace(
+      "<button",
+      '<button id="undo" title="Undo the last change (Ctrl+Z)"' +
+        (past.length ? "" : " disabled"),
+    ) +
     tag(demo ? "Example data" : "Session data", demo ? "sample" : "good") +
     "</div><div>" +
     (data.buttons?.() || "") +
@@ -455,9 +581,20 @@ function render() {
         esc(s) +
         "</option>",
     ) +
-    '</select></div></div><div id="rows"></div></section><aside class="pane" id="view"></aside></div><footer><span id="host">' +
+    '</select></div></div><div id="rows"></div></section><aside class="pane" id="view"></aside></div>' +
+    rateLink() +
+    '<footer><span id="host">' +
     esc(host) +
-    "</span><span>Changes stay in this tab. Save a workspace before leaving.</span></footer>";
+    "</span><span>" +
+    esc(
+      !kept
+        ? "Changes stay in this tab while it is open. Save a workspace before leaving."
+        : inTeams
+          ? "Your work stays here while you move around in Teams. Save a workspace to keep it longer."
+          : "Your work stays here until you close this tab. Save a workspace to keep it longer.",
+    ) +
+    (demo && !dirty ? "" : " " + button("Clear session", clearSession, "link")) +
+    "</span></footer>";
   let count = handlers.length;
   function refresh() {
     handlers.length = count;
@@ -530,14 +667,31 @@ function render() {
     get("view").innerHTML = current
       ? '<div class="bar">' +
         tag(current.state, current.tone) +
-        "<small>" +
+        '<small id="pending" role="status" hidden>Not saved yet</small><small>' +
         esc(config.detail) +
         "</small></div><h2>" +
         esc(current.title) +
         "</h2>" +
         current.view()
       : para("Choose a record to see details.");
+    for (const [id, value] of Object.entries(drafts[selected] || {})) {
+      const el = get(id);
+      if (!el || !get("view").contains(el)) continue;
+      if (el.type === "checkbox") el.checked = value;
+      else el.value = value;
+      get("pending").hidden = false;
+    }
+    keepView();
   }
+  // Text typed in the detail pane survives a change of row, filter or tab until it is saved.
+  get("view").oninput = (e) => {
+    const el = e.target;
+    if (!el.id || el.type === "file") return;
+    (drafts[selected] ??= {})[el.id] =
+      el.type === "checkbox" ? el.checked : el.value;
+    get("pending").hidden = false;
+    keepView();
+  };
   get("query").oninput = (e) => {
     query = e.target.value;
     page = 0;
@@ -558,7 +712,10 @@ function guide() {
       para(config.guide) +
       head("Working locally") +
       para(
-        "Use Import & edit to paste rows or open UTF-8 CSV files. Your data stays in page memory. Save workspace exports a plain JSON copy of the input tables and changes. Restore it from Import & edit. Protect each download as carefully as the original data.",
+        "Use Import & edit to paste rows or open UTF-8 CSV files. Undo takes back your last changes, one at a time. Your tables are processed on this device and are not sent to us. The app keeps them for this session, so you can open a chat and come back to your work. Clear session removes them.",
+      ) +
+      para(
+        "Save workspace exports a plain JSON copy of the input tables and changes. Restore it from Import & edit. Protect each download as carefully as the original data.",
       ) +
       para(
         "Export CSV includes the entire report, even when filtered. Spreadsheet formula prefixes are escaped. No messages are sent. There is no shared storage or automatic update from Teams.",
@@ -566,10 +723,28 @@ function guide() {
       button("Import & edit", importPanel),
   );
 }
-let host = "Standalone preview";
+let host = "Standalone preview",
+  canRate = false;
+// Quiet rating link. Only when a store address is set, inside Teams on a computer, and only for the user's own data.
+function rateLink() {
+  if (!config.rate || !canRate || demo) return "";
+  return (
+    '<p class="rate">Did this review help? ' +
+    button(
+      "Rate " + config.name + " in the Teams Store",
+      () =>
+        microsoftTeams.app
+          .openLink(config.rate)
+          .catch(() => window.open(config.rate, "_blank", "noopener")),
+      "link",
+    ) +
+    "</p>"
+  );
+}
 async function start() {
-  loadTables(samples(), true);
-  if (location.protocol === "file:" && self === top) {
+  document.documentElement.dataset.host = inTeams ? "teams" : "web";
+  if (!resume()) loadTables(samples(), true, false);
+  if (self === top) {
     window.addEventListener("beforeunload", (event) => {
       if (dirty && !demo && !window.__fileSaved) {
         event.preventDefault();
@@ -577,7 +752,7 @@ async function start() {
       }
     });
   }
-  if (self !== top || location.search.includes("inTeams=1")) {
+  if (inTeams) {
     try {
       await new Promise((resolve, reject) => {
         let script = document.createElement("script");
@@ -595,6 +770,7 @@ async function start() {
       theme(ctx.app.theme);
       a.registerOnThemeChangeHandler(theme);
       host = "Connected to " + ctx.app.host.name;
+      canRate = ["desktop", "web"].includes(ctx.app.host.clientType);
       a.notifySuccess();
     } catch (e) {
       host = "Host unavailable · Standalone tools only";

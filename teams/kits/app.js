@@ -1,6 +1,7 @@
 const config = {
   name: "Kit Return",
   slug: "kits",
+  rate: "",
   symbol: "briefcase-business",
   accent: "#8D4D24",
   category: "Equipment desk  /  Camera kits",

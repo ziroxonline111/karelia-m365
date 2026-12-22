@@ -6,6 +6,7 @@ const original =
 const config = {
   name: "Shift Contrast",
   slug: "shifts",
+  rate: "",
   symbol: "calendar-clock",
   accent: "#3B59AF",
   category: "Shifts  /  Time card review",

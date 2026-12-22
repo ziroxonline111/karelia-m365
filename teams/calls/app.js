@@ -1,6 +1,7 @@
 const config = {
   name: "Call Window",
   slug: "calls",
+  rate: "",
   symbol: "phone-call",
   accent: "#A5414C",
   category: "Voice operations  /  Holiday schedules",

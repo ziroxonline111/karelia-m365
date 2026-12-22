@@ -23,7 +23,7 @@ function analyze(register,pages){
  }
  for(const [id,r] of list){
   const batch=groups.get(id)||[],issues=[]
-  if(batch.length!==Number(r.pages))issues.push('Expected '+r.pages+' pages, found '+batch.length+'.')
+  if(batch.length!==Number(r.pages))issues.push('Expected '+many(Number(r.pages),'page')+', found '+batch.length+'.')
   if(batch.length&&Number(batch[0].page)%2===0)issues.push('Starts on a reverse side. Insert a blank back before this letter.')
   batch.forEach((p,i)=>{
     if(postal(p.postal_code)!==postal(r.postal_code))issues.push('Page '+p.page+' shows '+p.postal_code+' instead of '+r.postal_code+'.')
@@ -31,6 +31,6 @@ function analyze(register,pages){
   })
   rows.push([issues.length?'review':'ok',id,batch.length?'Starts on page '+batch[0].page:'Letter missing',issues.join(' ')||'Markers and postal code match the register.'])
  }
- for(const [id,ps] of groups)if(!list.has(id))rows.push(['review',id,'Unexpected letter','Pages '+ps.map(p=>p.page).join(', ')+' have no approved register entry.'])
+ for(const [id,ps] of groups)if(!list.has(id))rows.push(['review',id,'Unexpected letter',(ps.length===1?'Page ':'Pages ')+ps.map(p=>p.page).join(', ')+(ps.length===1?' has':' have')+' no approved register entry.'])
  return result(rows,[['Letters',list.size],['Pages',pages.length],['Blank checks',blanks],['Unreadable',unreadable]],'Duplex printing · odd pages face forward. Inspect all blank and image-only pages.')
 }

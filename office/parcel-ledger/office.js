@@ -27,20 +27,20 @@ async function readOffice(i){
        const col=range.text[0].findIndex(x=>x.trim().toLowerCase()===field)
        check(col>=0&&range.values.slice(1).every(r=>typeof r[col]==='string'),'Select a column named '+field+' stored as text. Use the original CSV if Excel rounded the codes.')
      }
-     return csv(range.values.map((r,n)=>r.map((x,j)=>typeof x==='number'&&['amount','short_cost','extra_cost'].includes(range.text[0][j].toLowerCase())?String(x):range.text[n][j])))
+     return plain(range.values.map((r,n)=>r.map((x,j)=>typeof x==='number'&&['amount','short_cost','extra_cost'].includes(range.text[0][j].toLowerCase())?String(x):range.text[n][j])))
    })
  }else if(mode==='pair'){
    const raw=await officeCall(cb=>Office.context.document.getSelectedDataAsync(Office.CoercionType.Matrix,cb))
    check(Array.isArray(raw)&&raw.length&&raw.every(r=>r.length===2),'Select exactly two columns of the parallel table.')
    if(String(raw[0][0]).trim().toLowerCase()!=='source')raw.unshift(headers(i))
-   t=csv(raw)
+   t=plain(raw)
  }else if(mode==='pdf'){t=await readPdf(await documentBytes(Office.FileType.Pdf),i)}
  else if(mode==='deck'||mode==='slides'){t=await readDeck(await documentBytes(Office.FileType.Compressed),i)}
  else if(mode==='files'){
    const item=Office.context.mailbox.item
    const list=typeof item.getAttachmentsAsync==='function'?await officeCall(cb=>item.getAttachmentsAsync(cb)):item.attachments
    check(list?.length,'This message has no visible attachments.')
-   t=csv([headers(i),...list.map(f=>[(f.isInline||f.attachmentType!=='file'?'[Review separately] ':'')+(f.name||'Unnamed file')])])
+   t=plain([headers(i),...list.map(f=>[(f.isInline||f.attachmentType!=='file'?'[Review separately] ':'')+(f.name||'Unnamed file')])])
  }
  check(v===revision,'Inputs changed while reading. Please try again.')
  parseTable(t,i);setSource(i,t)
@@ -61,10 +61,10 @@ async function writeExcel(){
  })
  showMessage('Added a worksheet with the complete review.')
 }
-function newDraft(body){
+function newDraft(body,subject){
  const item=Office.context.mailbox
  check(typeof item.item.subject==='string'&&typeof item.displayNewMessageForm==='function','Use Copy draft in this Outlook client.')
- item.displayNewMessageForm({subject:SPEC.name+' follow-up',htmlBody:'<p>'+escapeText(body).replace(/\n/g,'<br>')+'</p>'})
+ item.displayNewMessageForm({subject:subject||SPEC.name+' follow-up',htmlBody:'<p>'+escapeText(body).replace(/\n/g,'<br>')+'</p>'})
 }
 async function readMessage(){
  const item=Office.context.mailbox.item

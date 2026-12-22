@@ -4,6 +4,7 @@ const future = (n) =>
 const config = {
   name: "Room Round",
   slug: "rooms",
+  rate: "",
   symbol: "monitor-check",
   accent: "#006997",
   category: "Conference center  /  AV operations",

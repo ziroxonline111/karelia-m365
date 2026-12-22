@@ -28,7 +28,7 @@ function analyze(expected,scanned){
     if(q?.times>1){dup++;action.push('Repeated scan')}
     if(shipments.get(sscc).size>1)action.push('Code used across shipments')
     if(!action.length)matched++
-    rows.push([action.length?'review':'ok',shipment,action.join(' + ')||'Matched once',sscc+' · '+(q?.times||0)+' scans. '+(!p?'Check the shipment reference.':!q?'Find and scan this carton.':q.times>1?'Confirm the physical labels.':action.length?'Confirm which shipment owns this code.':'On the notice and in the scan log.')])
+    rows.push([action.length?'review':'ok',shipment,action.join(' + ')||'Matched once',sscc+' · '+many(q?.times||0,'scan')+'. '+(!p?'Check the shipment reference.':!q?'Find and scan this carton.':q.times>1?'Confirm the physical labels.':action.length?'Confirm which shipment owns this code.':'On the notice and in the scan log.')])
   }
-  return result(rows,[['Expected',plan.size],['Unique scans',actual.size],['Missing',missing],['Repeated IDs',dup]],matched+' matched once · '+unexpected+' unexpected · '+scanned.length+' scan events')
+  return result(rows,[['Expected',plan.size],['Unique scans',actual.size],['Missing',missing],['Repeated IDs',dup]],matched+' matched once · '+unexpected+' unexpected · '+many(scanned.length,'scan event'))
 }

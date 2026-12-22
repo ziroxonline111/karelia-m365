@@ -17,6 +17,6 @@ async function readPdf(buffer,i){
    else out.push([n,'[unreadable]','','',''])
    page.cleanup()
   }
-  return csv(out)
+  return plain(out)
  }finally{await task.destroy()}
 }

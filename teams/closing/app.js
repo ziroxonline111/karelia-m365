@@ -1,6 +1,7 @@
 const config = {
   name: "Closing Log",
   slug: "closing",
+  rate: "",
   symbol: "list-checks",
   accent: "#0A7057",
   category: "Rental operations  /  Daily returns",

@@ -12,39 +12,57 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
 header,main,footer{max-width:860px;margin:0 auto;padding:0 20px}
 header{padding-top:28px;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
-header a.brand{font-weight:700;font-size:1.15rem;color:var(--fg);text-decoration:none}
+header .brand{font-weight:700;font-size:1.15rem;color:var(--fg);text-decoration:none}
 nav a{margin-right:14px}a{color:var(--accent)}h1{font-size:1.9rem;line-height:1.25;margin:28px 0 8px}
 h2{font-size:1.3rem;margin:34px 0 8px}h3{font-size:1.05rem;margin:22px 0 4px}p,li{max-width:72ch}.muted{color:var(--muted)}
 table{border-collapse:collapse;width:100%;margin:10px 0}th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+@media(max-width:640px){table,tbody,tr,td{display:block}thead{position:absolute;clip-path:inset(50%)}tr{border-bottom:1px solid var(--line);padding:10px 0}td{border:0;padding:2px 0}td:first-child{font-weight:600}}
 footer{margin-top:48px;padding:18px 20px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
 </style>
 </head>
 <body>
-<header><a class="brand" href="https://karelialabs.com">Karelia Labs</a>
-<nav aria-label="Site"><a href="./">Microsoft 365 apps</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
+<header><span class="brand">Karelia Labs</span>
+<nav aria-label="Site"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
 <main>
 <h1>Privacy policy</h1>
 <p class="muted">How Karelia Labs apps for Microsoft 365, Power BI and Teams handle data.</p>
-<p>Version 1.0, 2026-12-15. This policy covers the Karelia Labs apps listed on <a href="./">this site</a>: agents for Microsoft 365 Copilot, Office add-ins, Power BI visuals and Microsoft Teams apps ("the apps").</p>
+<p>Version 1.1, 2026-12-22. This policy covers the Karelia Labs apps and services for Microsoft 365: agents for Microsoft 365 Copilot, Office add-ins, Power BI visuals and Microsoft Teams apps ("the apps"), and the web pages at apps.karelialabs.com that deliver them. The apps are <a href="#apps">listed by name</a> at the end.</p>
 <h2 id="summary">Summary</h2>
-<p>Karelia Labs does not collect, receive or store the data you work with in the apps. The apps have no accounts, no analytics, no advertising, no cookies of their own and no server of their own. Your records stay in your Microsoft 365 or Power BI environment and in your browser.</p>
+<p>Karelia Labs does not collect, receive or store the data you work with in the apps. The apps have no accounts, no analytics, no advertising, no cookies of their own and no server of their own. Your records stay in your Microsoft 365 or Power BI environment and on your device.</p>
 <h2 id="who">Who we are</h2>
 <p>Karelia Labs, Sweden, makes the apps. For privacy questions, email <a href="mailto:hello@karelialabs.com">hello@karelialabs.com</a>.</p>
 <h2 id="copilot">Agents for Microsoft 365 Copilot</h2>
-<p>The agents are instructions and examples that run inside Microsoft 365 Copilot. They have no actions, connectors, plugins or web services, so they cannot reach your mailbox, files or other systems on their own. What you paste into a chat is processed by Microsoft under your organization's agreement with Microsoft. Karelia Labs receives none of it. The optional offline companion pages run entirely in your browser and send nothing.</p>
+<p>The agents are instructions and examples that run inside Microsoft 365 Copilot. They have no actions, connectors, plugins or web services, so they cannot reach your mailbox, files or other systems on their own. What you paste into a chat is processed by Microsoft under your organization's agreement with Microsoft. Karelia Labs receives none of it. The <a href="support.html#ai">support page</a> explains how to report a response that is inappropriate, harmful or offensive.</p>
 <h2 id="office">Office add-ins</h2>
-<p>The add-ins are static web pages loaded into Excel, Word, Outlook or PowerPoint. They read the data you select or the item you open, process it in memory in the task pane and show the result. They do not upload your records, and they only change your document or message when you ask them to, for example to create a new output sheet. Each add-in's own privacy notice lists exactly what it can read and write. The pages are delivered by GitHub Pages, and the Office runtime is loaded from Microsoft. Those providers receive ordinary request data, such as your IP address and browser type, under their own privacy statements.</p>
+<p>The add-ins are static web pages loaded into Excel, Word, Outlook or PowerPoint. They read the data you select or the item you open, process it in the task pane on your device and show the result. They do not upload your records, and they only change your document or message when you ask them to, for example to create a new output sheet. While you work, an add-in keeps your open inputs in the session storage of the task pane, so that they are still there when you reopen the pane or, in Outlook, open another message. The attachment names of a message are not kept. Choose Start fresh to remove everything. Each add-in's own privacy notice lists exactly what it can read and write. The pages are delivered by GitHub Pages, and the Office runtime is loaded from Microsoft. Those providers receive ordinary request data, such as your IP address and browser type, under their own privacy statements.</p>
 <h2 id="powerbi">Power BI visuals</h2>
 <p>The visuals run inside Power BI's sandbox and request no web access. They only see the fields you bind to them in a report, and the results stay in that report.</p>
 <h2 id="teams">Microsoft Teams apps</h2>
-<p>The Teams apps are static web pages shown as personal tabs. Tables you import or paste are processed in memory on your device. They are not sent to Karelia Labs or any other service. A workspace file or report you save is stored where you choose. The apps request no Microsoft Graph permissions and have no bots or background jobs. The Microsoft Teams library may contact Microsoft to identify the Teams host. The pages are delivered by GitHub Pages, which receives ordinary request data as described above.</p>
+<p>The Teams apps are static web pages shown as personal tabs. Tables you import or paste are processed on your device. They are not sent to Karelia Labs or any other service. While you work, an app keeps your open tables, drafts and edits in the session storage of your browser or Teams client, so that you can open a chat and come back to your work. A workspace file or report you save is stored where you choose. If you choose to share a draft in Teams, the text you confirm goes to the Teams share dialog and is then handled by Microsoft. The apps request no Microsoft Graph permissions and have no bots or background jobs. The Microsoft Teams library may contact Microsoft to identify the Teams host. The pages are delivered by GitHub Pages, which receives ordinary request data as described above.</p>
+<h2 id="storage">Storage, retention and deletion</h2>
+<table><thead><tr><th scope="col">Where</th><th scope="col">What is kept</th><th scope="col">How long</th><th scope="col">How to delete it</th></tr></thead><tbody>
+<tr><td>Karelia Labs</td><td>Nothing from your work in the apps</td><td>Not applicable</td><td>There is nothing to delete</td></tr>
+<tr><td>Teams apps, on your device</td><td>Open tables, drafts and edits</td><td>Normally until you close the browser tab or quit Teams</td><td>Select Clear session in the app</td></tr>
+<tr><td>Office add-ins, in the task pane</td><td>Inputs and results</td><td>Normally until you close the browser tab or quit the Office app</td><td>Select Start fresh in the add-in</td></tr>
+<tr><td>Power BI visuals, in your report</td><td>The fields you bind and the format settings</td><td>As long as you keep the report</td><td>Remove the visual from the report</td></tr>
+<tr><td>Copilot chats, at Microsoft</td><td>What you write and the responses</td><td>Set by your organization's Microsoft 365 settings</td><td>Delete the chat in Copilot or ask your administrator</td></tr>
+<tr><td>Files you save or export</td><td>What you choose to save</td><td>Until you delete the file</td><td>Delete the file where you stored it</td></tr>
+<tr><td>Support email</td><td>Your name, address and message</td><td>As long as needed to answer and follow up</td><td>Ask us at <a href="mailto:hello@karelialabs.com">hello@karelialabs.com</a></td></tr>
+</tbody></table>
+<h2 id="security">Security</h2>
+<p>All pages are delivered over HTTPS. The apps ask for no password and hold no keys to your systems. The Teams apps and the agents request no access to your organization's data, and each Office add-in asks only for the document or message access its task needs. Because we do not receive your records, there is no Karelia Labs database that holds them. If you find a security problem, email <a href="mailto:hello@karelialabs.com">hello@karelialabs.com</a> and write Security in the subject line.</p>
 <h2 id="email">When you email us</h2>
-<p>If you contact support, we use your name, email address and message only to answer you. We keep the conversation only as long as needed to answer and follow up, and do not share it unless the law requires it.</p>
+<p>If you contact support or report a response from an agent, we use your name, email address and message only to answer you and to correct the problem. We keep the conversation only as long as needed to answer and follow up, and do not share it unless the law requires it. Leave out personal data and confidential records.</p>
 <h2 id="rights">Your rights</h2>
 <p>Under the GDPR you can ask what personal data we hold about you, and ask us to correct or delete it. Because the apps do not send us your data, this normally only concerns support emails. You can also complain to the Swedish Authority for Privacy Protection (IMY).</p>
+<h2 id="apps">Apps covered by this policy</h2>
+<p><strong>Agents for Microsoft 365 Copilot:</strong> 8D Reply Review, Booth Rate Review, Figure Credit Check, Fit Revision Check, Carton Evidence Desk, Last Order Review, Mill Certificate Index, Code 22 Split Review, Banquet Version Check, Second Draft Review, Consulting Rate Check, License Day Ledger, Price Window Check, Core Credit Match, Extra Work Trace, Freight Rebill Check, Room Night Ledger, Uniform Rental Check, Translation Margin Desk, Waste Fee Review.</p>
+<p><strong>Office add-ins:</strong> Bid Reply, Carton Match, Cue Replay, Drawing Gate, Letter Pair, Number Twin, Pack Ratio, Parcel Ledger, Speaker Sweep, Venue Queue.</p>
+<p><strong>Power BI visuals:</strong> Price and FX Offsets, Expiry by Lot, Forecast at Order Cutoff, Container Pickup Priority, Original Delivery Promise, Break Coverage, Supplier Rebate Thresholds, First Pass and Retest, Repeat Calls by Queue, Downtime Overlap.</p>
+<p><strong>Microsoft Teams apps:</strong> Proof Relay, Question Quay, Room Round, Minute Ledger, Call Window, Kit Return, Shift Contrast, Room Rotation, Closing Log, Partner Review, Pallet Return Desk, Shift Reply Check, Line Cost Review, Dock Time Watch, Bin Refill Board, Rental Cutoff Desk, Flow Handover Test, Leave Round Planner, Role Coverage Check, Course Reserve Desk.</p>
 <h2 id="changes">Changes</h2>
-<p>We publish any change on this page with a new version and date.</p>
+<p>We publish any change on this page with a new version and date. Version 1.1 describes the session storage in the Teams apps and the Office add-ins and adds the sections on storage, retention and deletion, on security, and the list of apps. Version 1.0 was published on 2026-12-15.</p>
 </main>
-<footer>Karelia Labs, Sweden · <a href="mailto:hello@karelialabs.com">hello@karelialabs.com</a> · <a href="https://karelialabs.com">karelialabs.com</a></footer>
+<footer>Karelia Labs, Sweden · <a href="mailto:hello@karelialabs.com">hello@karelialabs.com</a></footer>
 </body>
 </html>

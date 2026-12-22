@@ -1,6 +1,6 @@
 # Karelia Labs apps for Microsoft 365
 
-> Forty focused Copilot agents, Office add-ins, Power BI visuals and Microsoft Teams apps by Karelia Labs (Sweden). Each checks one kind of business paperwork or data and shows which rows need a person. Paid subscriptions through Microsoft Marketplace. No Karelia Labs server: data stays in the customer's Microsoft 365 or Power BI environment.
+> Forty focused Copilot agents, Office add-ins, Power BI visuals and Microsoft Teams apps by Karelia Labs (Sweden). Each checks one kind of business paperwork or data and shows which rows need a person. Coming to Microsoft Marketplace. Prices are published with each listing. No Karelia Labs server: data stays in the customer's Microsoft 365 or Power BI environment.
 
 ## Agents for Microsoft 365 Copilot
 

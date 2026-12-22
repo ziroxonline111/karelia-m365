@@ -1,6 +1,7 @@
 const config = {
   name: "Partner Review",
   slug: "partners",
+  rate: "",
   symbol: "contact-round",
   accent: "#3D5988",
   category: "Project office  /  External partners",

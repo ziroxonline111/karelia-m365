@@ -59,5 +59,5 @@ async function readDeck(buffer,i){
     out.push([n+1,s.getAttribute('id'),visible(slide),media.sort().join('|'),external?'yes':'no'])
   }
  }
- return csv(out)
+ return plain(out)
 }

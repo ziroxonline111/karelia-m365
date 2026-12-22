@@ -1,6 +1,7 @@
 const config = {
   name: "Minute Ledger",
   slug: "minutes",
+  rate: "",
   symbol: "timer",
   accent: "#6550A5",
   category: "Course operations  /  Attendance",

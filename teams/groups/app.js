@@ -1,6 +1,7 @@
 const config = {
   name: "Room Rotation",
   slug: "groups",
+  rate: "",
   symbol: "users-round",
   accent: "#7552AD",
   category: "Facilitator desk  /  Breakout rooms",
